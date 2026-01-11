@@ -7,6 +7,6 @@ import java.util.List;
 import java.util.UUID;
 
 public interface MoveRepository extends JpaRepository<Move, UUID> {
-    List<Move> findByGameIdOrderByTimeAsc(Long gameId);
+    List<Move> findByGameIdOrderByTimeAsc(UUID gameId);
 
-}
+ }

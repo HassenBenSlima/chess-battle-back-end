@@ -1,11 +1,9 @@
 package com.chess_battle.game.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Entity
@@ -22,8 +20,14 @@ public class Game {
 
     private String whitePlayer;
     private String blackPlayer;
-
+    LocalDateTime createdAt;
+    String currentPlayer;
     private String status; // WAITING, RUNNING, FINISHED
     private boolean active = true;
+
+    @PrePersist
+    public void prePersist() {
+        if (createdAt == null) createdAt = LocalDateTime.now();
+    }
 
 }

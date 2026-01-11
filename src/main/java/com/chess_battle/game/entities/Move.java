@@ -18,7 +18,7 @@ public class Move {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    private Long gameId;
+    private UUID gameId;
 
     private String fromPos;
     private String toPos;

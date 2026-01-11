@@ -6,6 +6,7 @@ import com.chess_battle.game.services.MoveService;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 public class MoveServiceImpl implements MoveService {
@@ -16,7 +17,7 @@ public class MoveServiceImpl implements MoveService {
         this.moveRepository = moveRepository;
     }
 
-    public Move saveMove(Long gameId, String fromPos, String toPos) {
+    public Move saveMove(UUID gameId, String fromPos, String toPos) {
         Move move = Move.builder()
                 .gameId(gameId)
                 .fromPos(fromPos)
@@ -25,7 +26,9 @@ public class MoveServiceImpl implements MoveService {
         return moveRepository.save(move);
     }
 
-    public List<Move> getMoves(Long gameId) {
+    @Override
+    public List<Move> getMoves(UUID gameId) {
         return moveRepository.findByGameIdOrderByTimeAsc(gameId);
+
     }
 }
