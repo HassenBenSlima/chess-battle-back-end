@@ -24,4 +24,6 @@ public class Game {
     private String blackPlayer;
 
     private String status; // WAITING, RUNNING, FINISHED
+    private boolean active = true;
+
 }

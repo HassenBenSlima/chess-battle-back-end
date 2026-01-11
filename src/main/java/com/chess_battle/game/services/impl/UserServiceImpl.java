@@ -6,6 +6,8 @@ import com.chess_battle.game.services.UserService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class UserServiceImpl implements UserService {
 
@@ -23,8 +25,15 @@ public class UserServiceImpl implements UserService {
     }
 
     public User login(User u) {
-        return repo.findByUsername(u.getUsername())
+        User user = repo.findByUsername(u.getUsername())
                 .filter(x -> encoder.matches(u.getPassword(), x.getPassword()))
                 .orElseThrow();
+        user.setOnline(Boolean.TRUE);
+        repo.save(user);
+        return user;
+    }
+
+    public List<User> onlineUsers() {
+        return repo.findAll().stream().filter(User::getOnline).toList();
     }
 }

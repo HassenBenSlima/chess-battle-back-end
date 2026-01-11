@@ -20,4 +20,11 @@ public class User {
     @Column(unique = true)
     private String username;
     private String password;
+    private Boolean online;
+
+    @PrePersist
+    public void prePersist() {
+        if (online == null) online = Boolean.FALSE;
+    }
+
 }

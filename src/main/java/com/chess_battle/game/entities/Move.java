@@ -1,9 +1,6 @@
 package com.chess_battle.game.entities;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDateTime;
@@ -27,4 +24,9 @@ public class Move {
     private String toPos;
 
     private LocalDateTime time;
+
+    @PrePersist
+    public void prePersist() {
+        if (time == null) time = LocalDateTime.now();
+    }
 }
