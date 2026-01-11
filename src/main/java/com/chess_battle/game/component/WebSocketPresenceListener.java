@@ -1,4 +1,4 @@
-package com.chess_battle.game.config;
+package com.chess_battle.game.component;
 
 import com.chess_battle.game.services.OnlineUserService;
 import org.springframework.context.event.EventListener;

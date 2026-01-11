@@ -44,8 +44,8 @@ public class GameSocketController {
         // Randomly assign who plays white and who plays black
         boolean fromPlaysWhite = Math.random() > 0.5;
 
-        String whitePlayer = fromPlaysWhite ? invitation.getFrom() : invitation.getTo();
-        String blackPlayer = fromPlaysWhite ? invitation.getTo() : invitation.getFrom();
+//        String whitePlayer = fromPlaysWhite ? invitation.getFrom() : invitation.getTo();
+//        String blackPlayer = fromPlaysWhite ? invitation.getTo() : invitation.getFrom();
 
         // Create game with proper player assignment
         Game game = gameService.createGame(
